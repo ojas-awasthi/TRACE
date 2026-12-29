@@ -1,4 +1,4 @@
-# TRACE — Internet journal
+# TRACE - Internet journal
 
 TRACE is a personal journal for tracking online material, organizing it into nested categories and revisiting what you learned.
 
