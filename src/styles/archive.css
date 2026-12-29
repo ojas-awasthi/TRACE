@@ -1,0 +1,135 @@
+.archive-button, .exports button {
+  background: var(--accent);
+  color: var(--on-accent, var(--bg));
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 10px 14px;
+}
+
+.storage-notice, .import-notice {
+  margin: 14px 4%;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.storage-notice {
+  border-left: 4px solid #ba8546;
+}
+
+.recovery-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.recovery-actions button, .replace {
+  min-height: 42px;
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.recovery-actions button:hover {
+  border-color: var(--accent-ink, var(--accent));
+}
+
+.replace {
+  background: #943e34;
+  color: white;
+  margin-top: 8px;
+}
+
+.recovery-actions .replace {
+  margin-top: 0;
+}
+
+.storage-notice button:disabled, .archive button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+header > small {
+  margin-left: auto;
+}
+
+dialog.archive {
+  width: min(92%, 660px);
+  max-height: 90dvh;
+  scroll-padding: 16px;
+}
+
+.archive h3 {
+  margin: 22px 0 8px;
+  font-size: 16px;
+}
+
+.archive input, .archive select, .archive progress {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  accent-color: var(--accent-ink, var(--accent));
+}
+
+.archive button {
+  min-height: 40px;
+}
+
+.archive input::file-selector-button {
+  font: inherit;
+  padding: 6px 10px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.archive [role="alert"] {
+  padding: 12px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+
+.archive progress {
+  margin-block: 24px;
+}
+
+.exports, .preview {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.exports label {
+  display: block;
+  margin-top: 16px;
+}
+
+.exports button, .preview + button {
+  margin: 10px 8px 8px 0;
+}
+
+.preview ul {
+  list-style: none;
+  margin: 16px 0;
+  padding: 12px 16px;
+  max-height: 27dvh;
+  overflow: auto;
+  background: var(--bg);
+  border-radius: 8px;
+}
+
+.preview li {
+  padding-block: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 500px) {
+  dialog.archive {
+    padding: 16px;
+  }
+
+  .archive .close {
+    float: none;
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,122 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+html { scroll-padding-top: calc(var(--header-height, 0px) + 8px); }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.skip:focus { z-index: 4; position: fixed; }
+header.focused .category-jump { display: none; }
+header .journal-actions { margin-left: auto; }
+.search-slot { flex: 1 1 155px; }
+.search-slot input { width: 100%; background: var(--bg); }
+.utilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: auto;
+}
+.utilities button { color: var(--muted); font-weight: 500; font-size: 13px; }
+.brand { max-width: 100%; }
+.brand small { max-width: 28ch; overflow-wrap: anywhere; }
+
+dialog.commands {
+  width: min(92%, 590px);
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.commands h2 { margin: 0 0 16px; }
+.commands input { width: 100%; font-size: 16px; }
+.commands [role="listbox"] {
+  max-height: min(43dvh, 380px);
+  overflow: auto;
+  margin-block: 12px;
+  scrollbar-gutter: stable;
+}
+.commands [role="option"], .commands dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 11px 12px;
+  overflow-wrap: anywhere;
+}
+.commands [aria-selected="true"] {
+  background: var(--accent-soft, color-mix(in srgb, var(--accent) 14%, var(--surface)));
+  box-shadow: inset 3px 0 var(--focus-ink, var(--accent));
+  color: var(--accent-ink, var(--accent));
+  border-radius: 6px;
+}
+.commands [role="option"]:hover { text-decoration: underline; }
+.commands dl > div { padding-inline: 0; border-bottom: 1px solid var(--line); }
+.commands dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.commands kbd {
+  font: 600 13px/1.5 ui-monospace, monospace;
+  padding: 3px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+}
+.commands p { font-size: 13px; }
+
+@media (max-width: 1150px) {
+  header { gap: 8px; }
+  header .journal-actions button { padding-inline: 10px; }
+  .views, .roots { gap: 6px; }
+  .views button { padding-inline: 10px; }
+}
+@media (max-width: 1000px) {
+  .metrics div { padding: 12px; }
+  .utilities { width: 100%; }
+  header .brand small { max-width: 22ch; }
+}
+@media (max-width: 800px) {
+  .views, .roots { flex-wrap: wrap; }
+  .views button { padding: 7px 10px; }
+  .journal-actions { gap: 6px; }
+  .search-slot { flex-basis: 100%; order: 1; }
+  .search-slot input { font-size: 16px; }
+}
+@media (max-width: 700px) {
+  header, .views, .roots { padding: 9px 4%; }
+  header button, .views button, .roots button, .tools :is(button, input, select),
+  .selection-bar button, .commands button, .pager button, .editor-actions button { min-height: 44px; }
+  .views button, .roots button { flex: 1 1 auto; max-width: 100%; }
+  .roots button { font-size: 13px; }
+  .tools select { min-width: 0; }
+  header .journal-actions { flex: 1 1 auto; }
+  .journal-actions button, .views button { font-size: 13px; }
+  .commands { padding: 16px; }
+  .commands dl > div { flex-wrap: wrap; gap: 5px; }
+  .commands dd { margin-left: auto; }
+}
+@media (max-width: 360px) {
+  .roots button { flex: 1 1 45%; }
+  .tools select { flex-basis: 100%; }
+  header .journal-actions button { padding-inline: 8px; }
+  .views button, .utilities button { font-size: 12px; padding-inline: 6px; }
+}
+@media (max-height: 540px) {
+  header { position: static; }
+  html { scroll-padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
