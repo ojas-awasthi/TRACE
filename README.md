@@ -1,5 +1,7 @@
 # TRACE - Internet journal
 
+[Open TRACE on GitHub Pages](https://ojas-awasthi.github.io/TRACE/)
+
 TRACE is a personal journal for tracking online material, organizing it into nested categories and revisiting what you learned.
 
 **Phase 6** supports entry editing, category management, multi-page selection, batch changes and journal preferences. A fresh origin starts with 14 categories and zero entries. The sample journal is a test fixture.
@@ -35,6 +37,12 @@ npm run dev -- --host 127.0.0.1 --port 53286 --strictPort
 
 A full ZIP contains one editable Word file per category, including empty ones. Limits are 100 MiB per ZIP, 40 MiB per DOCX, 100 MiB combined decoded Word content, 4,000 members per ZIP and 300 documents per archive. Older ZIPs without batch metadata cannot prove completeness. Keep a separate copy of the original archive.
 
+## GitHub Pages
+
+Each push to `main` runs the tests and builds the app with `/TRACE/` as its base path. GitHub Actions publishes the contents of `dist/` after those checks pass. Follow deployments in [Actions](https://github.com/ojas-awasthi/TRACE/actions/workflows/pages.yml).
+
+The Pages address has separate browser storage from localhost. To transfer a journal, export a full ZIP from the original app, open the live link in your preferred browser and use **Import / export** to preview it. Check the entry and category counts before confirming. Keep the ZIP private. Each device has its own journal.
+
 ## Run locally
 
 Use Node.js 22.12+ on the 22 line or Node 24 LTS with npm. From this directory run:
@@ -65,5 +73,3 @@ HTML5, plain CSS, JavaScript modules and React JSX run in the browser. React DOM
 The ZIP reader uses native raw DEFLATE when available and a locally bundled pako fallback (MIT and zlib). Browsers parse Word XML with DOMParser. The Node tests use @xmldom/xmldom (MIT) for the same interface. Vite emits dependency notices in dist/.vite/license.md.
 
 Browser storage is local and subject to quota, clearing and privacy settings. All archive processing stays on the device. Keep the original HTML and private backups outside Git.
-
-See [Migration plan](MIGRATION_PLAN.md) for the source audit and [Learning notes](LEARNING_NOTES.md) for the design decisions.
